@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 4vw;background:#f5f8fff5;font-family:Cairo,sans-serif;box-shadow:0 2px 12px #0a1a660f}
+.top a{color:#0a1a66;text-decoration:none;font-weight:700}.top .brand{display:flex;gap:8px;align-items:center;direction:ltr;font-size:1.5rem;font-weight:800;line-height:1.1}.brand svg{width:46px;fill:#0a1a66}.brand small{display:block;font-size:.65rem}
+.top nav{display:flex;gap:28px}.top nav a{padding:4px 0;border-bottom:3px solid transparent;white-space:nowrap}.top nav a.on{color:#0a47c2;border-color:#0a47c2}
+.top .btn-r{background:#0a47c2;color:#fff;border-radius:99px;padding:9px 22px;white-space:nowrap}
+@media(max-width:700px){.top{flex-wrap:wrap;padding:8px 12px}.top nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:.9rem}.top .brand{font-size:1.15rem}.brand svg{width:34px}.brand small{font-size:.55rem}.top .btn-r{padding:7px 14px;font-size:.85rem}html{scroll-padding-top:110px}}
+.fab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;gap:10px}.fab a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px #0004}.fab .wa{background:#25d366}.fab .rg{background:#1d5fe0}.fab svg{width:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.foot{background:#0a1a66;color:#fff;text-align:center;padding:32px 64px;font-family:Cairo,sans-serif;line-height:2.2}.foot a{color:#fff;margin:0 10px;display:inline-block}
+/* الشاشات الضيقة */
+@media(max-width:380px){.top{gap:6px 8px;padding:8px}.top .brand{font-size:1rem}.brand svg{width:28px}.brand small{font-size:.5rem}.top .btn-r{padding:6px 10px;font-size:.75rem}.top nav{gap:4px;font-size:.75rem}}
+@media(max-width:700px){.foot{padding:28px 16px 90px}.foot a{max-width:100%;overflow-wrap:anywhere}}
+@media(max-width:700px){.fab{left:8px;gap:8px}.fab a{width:44px;height:44px}.fab svg{width:23px}}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قسم دروس الدعم - FBIB</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  :root {
+    --primary-blue: #0044CC;
+    --dark-navy: #0F2347;
+    --text-muted: #5A6A85;
+    --bg-page: #F8FAFC;
+    --tag-bg: #EEF4FF;
+    --border-light: #E2E8F0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--dark-navy);
+    line-height: 1.6;
+  }
+
+  .dept-container {
+    max-width: 820px;
+    margin: 24px auto;
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(15, 35, 71, 0.06);
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  /* 1. صورة الغلاف */
+  .dept-hero {
+    width: 100%;
+    aspect-ratio: 1267 / 768;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 1px solid var(--border-light);
+  }
+
+  .dept-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 2. العنوان والوصف والوسوم */
+  .dept-header h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--dark-navy);
+    margin-bottom: 8px;
+  }
+
+  .dept-header p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin-bottom: 14px;
+  }
+
+  .dept-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--primary-blue);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 8px;
+  }
+
+  /* 3. الأطوار والمواد */
+  .dept-section {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .dept-section h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--dark-navy);
+  }
+
+  .learn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .learn-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .learn-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--dark-navy);
+    font-size: 0.96rem;
+  }
+
+  .learn-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background: var(--tag-bg);
+    color: var(--primary-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+
+  /* 4. مميزات التخصص */
+  .features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .features-list li {
+    position: relative;
+    padding-right: 18px;
+    color: #334155;
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+
+  .features-list li::before {
+    content: "•";
+    position: absolute;
+    right: 0;
+    color: var(--primary-blue);
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  /* 5. صندوق التسجيل السفلي */
+  .cta-box {
+    margin-top: 24px;
+    background: linear-gradient(135deg, #0044CC 0%, #003399 100%);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 32px 20px;
+    border-radius: 16px;
+  }
+
+  .cta-icon {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+
+  .cta-box h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .cta-box p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-bottom: 20px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: var(--primary-blue);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 10px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  }
+</style>
+</head>
+<body><div class="top"><a class="btn-r" href="../register.html">👤 تسجيل الآن</a><nav><a href="../index.html#home">الرئيسية</a><a href="../index.html#about">عن المعهد</a><a href="../index.html#track">التخصصات</a><a href="../index.html#contact">اتصل بنا</a></nav><a class="brand" href="../index.html"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 2L47 12 24 22 1 12zM11 21l13 6 13-6v11c-7 8-19 8-26 0zM4 16h2v14H4z"/></svg><span>FBIB<small>Future Building Institute</small></span></a></div>
+
+<div class="dept-container">
+  <!-- الصورة الرئيسية للقسم -->
+  <div class="dept-hero">
+    <img src="../assets/img/support.webp" alt="قسم دروس الدعم">
+  </div>
+
+  <!-- العنوان والوصف -->
+  <div class="dept-header">
+    <h1>قسم دروس الدعم</h1>
+    <p>مرافقة بيداغوجية مستمرة لجميع الأطوار التعليمية (الابتدائي، المتوسط، الثانوي، والجامعي) وفق البرامج الرسمية مع تحضير مكثف للامتحانات المصيرية.</p>
+    <div class="dept-tags">
+      <span class="tag">جميع الأطوار</span>
+      <span class="tag">تحضير BEM و BAC</span>
+      <span class="tag">تأطير جامعي</span>
+    </div>
+  </div>
+
+  <!-- الأطوار التعليمية والمواد -->
+  <div class="dept-section">
+    <h2>الأطوار والمواد المتاحة</h2>
+    <div class="learn-grid">
+      <div class="learn-item"><span class="learn-icon">🎒</span> الطور الابتدائي (لغات، رياضيات، علوم)</div>
+      <div class="learn-item"><span class="learn-icon">📘</span> الطور المتوسط (تحضير مكثف لشهادة BEM)</div>
+      <div class="learn-item"><span class="learn-icon">🎓</span> الطور الثانوي (شعب علمية، تقنية، وأدبية - BAC)</div>
+      <div class="learn-item"><span class="learn-icon">🏛️</span> الطور الجامعي (مقاييس تخصصية وتأطير مذكرات PFE)</div>
+    </div>
+  </div>
+
+  <!-- مميزات القسم -->
+  <div class="dept-section" style="border-bottom: none;">
+    <h2>مميزات الدراسة في القسم</h2>
+    <ul class="features-list">
+      <li>أساتذة ومهندسون ذوو كفاءة وخبرة بيداغوجية.</li>
+      <li>إمكانية الاختيار بين أفواج مصغرة أو دروس فردية.</li>
+      <li>برامج متوافقة تماماً مع المنهاج الرسمي.</li>
+      <li>توقيت مرن يناسب جميع التلاميذ والطلبة.</li>
+    </ul>
+  </div>
+
+  <details class="dept-section"><summary><b>كل الدورات والتفاصيل</b></summary><p>التميز الأكاديمي</p><p>مرافقة بيداغوجية مستمرة لجميع الأطوار التعليمية وفق البرامج الرسمية مع تحضير مكثف للامتحانات المصيرية</p><p>الجميع</p><p>🎒 الابتدائي</p><p>📘 المتوسط (BEM)</p><p>🎓 الثانوي (BAC)</p><p>🏛️ الجامعي والتأطير</p><p>🎒 الطور الابتدائي</p><h3>تأطير سنوات الابتدائي</h3><p>📖 اللغات: عربية، فرنسية، إنجليزية</p><p>🔢 العلوم والرياضيات</p><p>🌍 التربية العلمية، الإسلامية، تاريخ وجغرافيا، مدنية</p><p>📘 الطور المتوسط (BEM)</p><h3>التعليم المتوسط والبيام</h3><p>📚 اللغات: عربية، فرنسية، إنجليزية</p><p>🔬 العلوم: رياضيات، علوم الطبيعة والحياة، فيزياء وتكنولوجيا</p><p>🌍 العلوم الإنسانية والاجتماعيات</p><p>🎯 تحضير مكثف لشهادة BEM واختبارات تجريبية</p><p>🎓 الطور الثانوي (BAC)</p><h3>التعليم الثانوي والباكالوريا</h3><p>🔬 الشعب العلمية: رياضيات، فيزياء، كيمياء، SVT، إعلام آلي</p><p>📈 الشعب التقنية: هندسة مدنية، ميكانيكية، كهربائية، طرائق</p><p>📖 الشعب الأدبية: فلسفة، اجتماعيات، اقتصاد، تسيير، قانون</p><p>🎯 دورات مراجعة منهجية مكثفة لشهادة الباكالوريا BAC</p><p>🏛️ الطور الجامعي والأكاديمي</p><h3>دعم وإشراف الطلبة الجامعيين</h3><p>🏗️ العلوم والتكنولوجيا: Génie Civil, RDM, Béton Armé, Hydro, Topo</p><p>🧪 العلوم الدقيقة والبيولوجيا: Math, Phys, Chim, Microbio, Génétique</p><p>💼 العلوم الاقتصادية والتجارية والقانون: محاسبة، مالية، تسويق</p><p>🎯 تأطير مذكرات التخرج (Mémoire/PFE)، العروض، والمقالات العلمية</p><h3>أساتذة ومهندسون كفاءات</h3><h3>أفواج مصغرة أو دروس فردية</h3><h3>برامج متوافقة مع المنهاج</h3><h3>توقيت مرن يناسب الجميع</h3></details>
+  <div class="cta-box">
+    <div class="cta-icon">🎓</div>
+    <h3>ابدأ رحلتك التعليمية الآن</h3>
+    <p>سجل في قسم دروس الدعم المدرسي والجامعي</p>
+    <a href="../register.html" class="cta-btn">📝 سجل الآن</a>
+  </div>
+</div>
+
+<div class="foot" id="contact"><b>معهد بناء المستقبل للتألق (FBIB Institute)</b><br>
+<a href="tel:+213781950262" dir="ltr">+213 781 95 02 62</a><a href="https://wa.me/213540602310" dir="ltr">+213 540 60 23 10</a><a href="mailto:future.building.institute.10@gmail.com">future.building.institute.10@gmail.com</a><br>
+<a href="https://www.facebook.com/FBIB.dz">Facebook</a><a href="https://www.instagram.com/futurebuildinginstitute">Instagram</a><br>© 2026 جميع الحقوق محفوظة</div><div class="fab"><a class="wa" href="https://wa.me/213540602310" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6zM9 8c-1 3 4 8 7 7l.5-1.500-2.300-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2z"/></svg></a><a class="rg" href="../register.html" aria-label="استمارة التسجيل"><svg viewBox="0 0 24 24"><path d="M12 5H5v14h14v-7M9 15l1-4 8-8 3 3-8 8z"/></svg></a></div><div class="fab"><a class="wa" href="https://wa.me/213540602310" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6zM9 8c-1 3 4 8 7 7l.5-1.500-2.300-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2z"/></svg></a><a class="rg" href="../register.html" aria-label="استمارة التسجيل"><svg viewBox="0 0 24 24"><path d="M12 5H5v14h14v-7M9 15l1-4 8-8 3 3-8 8z"/></svg></a></div><div class="fab"><a class="wa" href="https://wa.me/213540602310" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6zM9 8c-1 3 4 8 7 7l.5-1.500-2.300-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2z"/></svg></a><a class="rg" href="../register.html" aria-label="استمارة التسجيل"><svg viewBox="0 0 24 24"><path d="M12 5H5v14h14v-7M9 15l1-4 8-8 3 3-8 8z"/></svg></a></div></body>
+</html>

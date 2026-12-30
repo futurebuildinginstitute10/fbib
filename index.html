@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معهد بناء المستقبل للتألق | FBIB</title>
+<meta name="google-site-verification" content="Xb-5NbKD7wu0cibX6VzuZll5kf9WSeuGuNgFHE9yfpQ" />
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--navy:#0a1a66;--blue:#0a47c2;--sky:#3b8bf0;--bg:#f5f8ff;--muted:#4a5270;--line:#c9d7f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--navy);font-family:Cairo,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;line-height:1.6}
+.logo{display:flex;align-items:center;gap:10px;direction:ltr;font-weight:800;font-size:1.5rem;line-height:1.1}
+.logo small{display:block;font-size:.65rem}
+.logo svg{width:46px;fill:var(--navy)}
+.pill{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:9px 22px;border-radius:99px}
+.intro{height:80vh;display:grid;place-content:center;text-align:center;padding:24px}
+.intro h1{font-size:clamp(2rem,7vw,4rem);line-height:1.3}
+.intro p{color:var(--blue);font-size:1.2rem;font-weight:600}
+.track{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas,#glow{position:absolute;inset:0;width:100%;height:100%}
+#glow{background:radial-gradient(60% 55% at 50% 30%,var(--g,#9cc2ff),transparent 75%);transition:--g .6s;opacity:.7}
+@property --g{syntax:'<color>';inherits:false;initial-value:#9cc2ff}
+.card{position:absolute;left:50%;top:44%;width:min(640px,84vw,95vh);aspect-ratio:16/9.4;border:1px solid var(--line);border-radius:6px;opacity:0;visibility:hidden;overflow:hidden;
+ background:radial-gradient(circle at 60% 40%,#fff,transparent 70%),radial-gradient(#b9ccf3 1.5px,transparent 2px) 0 0/22px 22px,#e6eeff;box-shadow:0 24px 60px rgba(10,26,102,.18)}
+.card{aspect-ratio:1267/768;background:#fff}
+.card img{display:block;width:100%;height:100%;object-fit:contain}
+.tag{position:absolute;top:5%;right:4%;border:1px solid var(--blue);color:var(--blue);border-radius:99px;padding:0 12px;font-size:.75rem}
+.art{position:absolute;inset:18% 0 30%;display:flex;justify-content:center;align-items:center;gap:3%}
+.tile{width:15%;height:100%;border-radius:8px;background:#fff;box-shadow:0 8px 18px rgba(10,26,102,.18);display:flex;flex-direction:column;justify-content:flex-end;gap:7%;padding:2%}
+.tile i{display:block;height:7%;background:var(--navy);border-radius:2px}
+.tile i+i{width:60%}
+.tile.main{width:20%;height:112%;background:var(--blue);justify-content:center;align-items:center}
+svg.ic{width:70%;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.card h3{position:absolute;right:5%;left:5%;bottom:6%;font-size:clamp(.85rem,2.6vw,1.25rem)}
+.count{position:absolute;z-index:2;top:84px;right:26px;direction:ltr;color:var(--muted);font-size:.85rem}
+.info{position:absolute;z-index:2;inset:auto 24px 28px;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:end;gap:20px;opacity:0;transform:translateY(60px);pointer-events:none;transition:opacity .45s,transform .45s}
+.info.on{opacity:1;transform:none;pointer-events:auto}
+.info h2{font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.3}
+.info .cat{display:inline-block;color:var(--blue);font-size:.85rem;font-weight:600}
+.info p{color:var(--muted);text-align:center;font-size:.95rem}
+.info a{justify-self:end;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;border-radius:99px;padding:9px 24px;font-weight:700}
+.info a:hover,.info a:focus-visible{background:var(--navy);color:#fff}
+.gallery{height:260vh;position:relative}
+.gallery .stage{display:flex;flex-direction:column;justify-content:center;gap:32px}
+.head{padding:0 6vw}
+.head h2{font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.35}
+.head p{color:var(--muted)}
+.row{display:flex;gap:18px;width:max-content;padding:0 6vw}
+.mini{width:min(300px,70vw);background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--navy)}
+.mini div{height:160px;display:grid;place-items:center;background:var(--blue)}
+.mini:nth-child(even) div{background:var(--navy)}
+.mini svg.ic{width:70px}
+.mini div{display:block;position:relative;height:auto;aspect-ratio:1209/610;overflow:hidden}
+.mini div img{position:absolute;width:104.8%;left:-2.32%;top:-3.3%}
+.mini b,.mini span{display:block;padding:0 16px}
+.mini b{padding-top:12px}
+.mini span{color:var(--muted);font-size:.8rem;padding-bottom:14px}
+@media(max-width:700px){
+ .card{top:38%}
+ .info{grid-template-columns:1fr;gap:8px;inset:auto 16px 16px;text-align:center}
+ .info a{justify-self:center}
+}
+.hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:calc(100svh - 70px);background:linear-gradient(120deg,#fff 40%,#e3edff)}
+.hero:before{content:"";position:absolute;top:0;bottom:0;right:-12%;width:38%;background:linear-gradient(115deg,transparent 38%,#3b8bf0 38% 58%,#0a47c2 58% 78%,#1769e8 78%)}
+.hero img{position:relative;width:52%;max-height:85svh;object-fit:contain;object-position:bottom}.hero .cap{position:absolute;top:9%;right:44%;width:9%;animation:fl 4s ease-in-out infinite}.cap svg{width:100%;fill:#3b8bf0}@keyframes fl{50%{transform:translateY(-12px)}}
+.txt{position:relative;width:48%;align-self:center;padding:24px 6vw}.txt h1{font-size:clamp(1.9rem,3.6vw,3.6rem);line-height:1.35}.txt h2{color:#0a47c2;margin:10px 0;font-size:clamp(1.2rem,2.4vw,2rem)}.txt p{margin-bottom:24px;color:#333a55;font-size:1.1rem}
+.go,.alt{display:inline-block;border-radius:99px;padding:11px 24px;margin:0 0 10px 10px;text-decoration:none;font-weight:700;border:2px solid #0a47c2}.go{background:#0a47c2;color:#fff}.alt{color:#0a1a66;background:#fff}
+.about{text-align:center;padding:72px 6vw;background:linear-gradient(160deg,#dce8ff,#fff 30% 70%,#dce8ff)}.about h2{font-size:2.6rem}.about h2:before,.about h2:after{content:"";display:inline-block;width:14vw;max-width:180px;height:4px;background:#0a47c2;vertical-align:middle;margin:0 16px}.about>p{max-width:700px;margin:8px auto 28px;font-size:1.15rem}
+.about>div{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:0 auto 28px}.about article{background:#fff;border-bottom:5px solid #0a47c2;border-radius:24px;padding:24px;box-shadow:0 12px 28px #0a47c21f}.about article b{font-size:2.6rem}
+#wipe{height:160vh;margin-bottom:-60vh;position:relative;z-index:3;pointer-events:none}#wipe>div{position:sticky;top:0;height:100vh;display:flex;overflow:hidden}#wipe i{flex:1;background:#0a1a66;transform:scaleY(0)}#wipe i:nth-child(even){background:#0a47c2}
+#portal{height:220vh}#portal>div{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;clip-path:circle(0 at 50% 100%);background:linear-gradient(#0a47c2,#0a1a66);color:#fff;text-align:center}#portal a{color:#fff;font-size:2rem;font-weight:800}
+.count{top:120px}
+@media(max-width:700px){.hero{flex-direction:column;align-items:stretch;min-height:0}.txt{width:100%;order:-1;text-align:center;padding:28px 16px 0}.hero img{width:100%;max-height:none}.hero:before{top:55%;width:70%}.hero .cap{display:none}.about>div{grid-template-columns:1fr}.about h2{font-size:2rem}.info{left:76px!important;right:12px!important}.info p{font-size:.85rem}}</style>
+</head>
+<body>
+<div class="top"><a class="btn-r" href="register.html">👤 تسجيل الآن</a><nav><a href="index.html#home">الرئيسية</a><a href="index.html#about">عن المعهد</a><a href="index.html#track">التخصصات</a><a href="index.html#contact">اتصل بنا</a></nav><a class="brand" href="index.html"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 2L47 12 24 22 1 12zM11 21l13 6 13-6v11c-7 8-19 8-26 0zM4 16h2v14H4z"/></svg><span>FBIB<small>Future Building Institute</small></span></a></div>
+
+<section class="hero" id="home"><img src="assets/img/student.webp" alt="طالب يحمل كتبه"><i class="cap"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 2L47 12 24 22 1 12zM11 21l13 6 13-6v11c-7 8-19 8-26 0zM4 16h2v14H4z"/></svg></i><div class="txt"><h1>معهد بناء المستقبل<br>للتألق</h1><h2>تعلم اليوم .. اصنع غداً أفضل</h2><p>برامج تكوينية عالية الجودة في<br>الرياضيات، الفيزياء، والإعلام الآلي</p><a class="go" href="register.html">← ابدأ التسجيل الآن</a><a class="alt" href="#about">▶ معرفة المزيد</a></div></section>
+<section class="about" id="about"><h2>عن المعهد</h2><p>معهد بناء المستقبل للتألق، مؤسسة تعليمية وتدريبية تهدف إلى تأهيل جيل متميز يمتلك المعارف والمهارات اللازمة لمواكبة متطلبات العصر وصناعة مستقبل أفضل.</p><div><article><b>🎯</b><h3>رؤيتنا</h3>التميز في التعليم والتكوين</article><article><b>✈️</b><h3>رسالتنا</h3>نشر المعرفة وبناء الكفاءات</article><article><b>🏆</b><h3>أهدافنا</h3>تطوير القدرات وتحقيق النجاح</article></div><a class="alt" href="#wipe">→ معرفة المزيد</a></section>
+<div id="wipe"><div><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<section class="track" id="track" aria-label="التخصصات">
+ <div class="stage" id="stage">
+  <div id="glow"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="count" id="count"></div>
+ </div>
+</section>
+
+<section class="gallery" id="gallery">
+ <div class="stage">
+  <div class="head"><h2>تخصصات تصنع<br>مستقبلك.</h2><p>تسعة أقسام تعليمية وتدريبية في مكان واحد.</p></div>
+  <div class="row" id="row"></div>
+ </div>
+</section>
+
+<script>
+const cardsData=[
+["قسم اللغات الأجنبية والامتحانات الدولية","لغات · شهادات دولية","دورات مكثفة في اللغات الحية وتحضير شامل لاجتياز امتحانات TCF و IELTS.",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+["البرمجة والإعلام الآلي","تكنولوجيا · تطبيق عملي","مسارات احترافية لتعلم تطوير المواقع الإلكترونية، التطبيقات وقواعد البيانات.",'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'],
+["الهندسة والبناء BTP","هندسة · مشاريع ميدانية","تكوين عملي في الأوتوكاد، دراسة المشاريع الهندسية وإدارة الورشات.",'<path d="M3 21h18M5 21V5l7-2v18M12 9h7v12M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/>'],
+["الهندسة الميكانيكية","صناعة · تصميم ميكانيكي","إتقان الصيانة الصناعية وبرامج التصميم ثلاثي الأبعاد SolidWorks.",'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'],
+["الهندسة الكهربائية والآليات","طاقة · تحكم آلي","دبلومات تطبيقية في الكهرباء الصناعية، الأتمتة PLC والطاقة الشمسية.",'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
+["المجال الطبي وشبه الطبي","صحة · تكوين تطبيقي","تأهيل ميداني في تقنيات التمريض، الصيدلة والإسعافات الأولية.",'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
+["دروس الدعم المدرسي","تعليم · جميع الأطوار","مرافقة مستمرة لتعزيز المستوى الدراسي في المواد الأساسية.",'<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'],
+["الذكاء الاصطناعي والتسويق","رقمنة · أدوات حديثة","استراتيجيات التسويق الرقمي وتوظيف أدوات الذكاء الاصطناعي في العمل.",'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'],
+["إجراءات التأشيرة والهجرة","مرافقة · ملفات الدراسة","توجيه كامل وتجهيز ملفات الدراسة والعمل في الخارج خطوة بخطوة.",'<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="4"/><path d="M8 10h8M12 6v8M9 18h6"/>']
+];
+const slugs=['languages', 'programming', 'btp', 'mechanical', 'electrical', 'medical', 'support', 'ai', 'visa'];
+const cardImages=slugs.map(k=>`assets/img/${k}.webp`);
+const N=cardsData.length,glows=["#9cc2ff","#8fd8f0","#b4baff"];
+const $=id=>document.getElementById(id);
+const stage=$("stage"),track=$("track"),gallery=$("gallery"),row=$("row"),glow=$("glow");
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const icon=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const side='<div class="tile"><i></i><i></i></div>';
+const cards=[],infos=[];
+cardsData.forEach(([title,cat,text,ic],i)=>{
+ stage.insertAdjacentHTML("beforeend",
+ `<div class="card" aria-hidden="true"><img src="${cardImages[i]}" alt="${title}"></div>`);
+ cards.push(stage.lastElementChild);
+ stage.insertAdjacentHTML("beforeend",
+ `<div class="info"><div><span class="cat">${cat}</span><h2>${title}</h2></div><p>${text}</p><a href="departments/${slugs[i]}.html">استكشف القسم ←</a></div>`);
+ infos.push(stage.lastElementChild);
+ row.insertAdjacentHTML("beforeend",`<a class="mini" href="departments/${slugs[i]}.html"><div><img src="${cardImages[i]}" alt=""></div><b>${title}</b><span>${cat}</span></a>`);
+});
+track.style.height=(N*130+100)+"vh";
+
+/* منحنى حجم البطاقة: تخرج من العمق، تستقر، ثم تخترق الشاشة */
+const keys=[[0,.35],[.22,.72],[.68,1],[.82,1.3],[1,5.5]];
+function scaleAt(t){
+ for(let k=1;k<keys.length;k++){
+  const [a,x]=keys[k-1],[b,y]=keys[k];
+  if(t<=b){let p=(t-a)/(b-a);if(k<4)p=p*p*(3-2*p);else p=p*p;return x+(y-x)*p}
+ }
+ return 5.5;
+}
+
+const cv=$("fx"),cx=cv.getContext("2d");
+let W,H,dots,cols;
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function resize(){
+ const d=Math.min(devicePixelRatio||1,2);
+ W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ dots=Array.from({length:W<700?35:75},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}));
+ cols=Array.from({length:W<700?7:14},(_,i)=>({x:(i+Math.random())*W/(W<700?7:14),o:Math.random()*H,s:.5+Math.random()}));
+}
+function draw(time,burst){
+ cx.clearRect(0,0,W,H);
+ dots.forEach((p,i)=>{
+  if(!calm){p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H}
+  cx.fillStyle="rgba(10,71,194,.35)";cx.fillRect(p.x,p.y,2,2);
+  for(let j=i+1;j<dots.length;j++){
+   const q=dots[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+   if(d<130){cx.strokeStyle=`rgba(10,71,194,${.16*(1-d/130)})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}
+  }
+ });
+ if(calm)return;
+ cols.forEach(c=>{
+  for(let k=0;k<12;k++){
+   const y=(c.o+k*34+time*.05*c.s*(1+burst*5))%(H+60)-30;
+   cx.fillStyle=`rgba(59,139,240,${(.12+.6*burst)*(.3+(k%4)/5)})`;
+   cx.beginPath();cx.arc(c.x,y,1.5+burst*3.5,0,7);cx.fill();
+  }
+ });
+}
+
+let smooth=null,shown=-2;
+function frame(time){
+ const r=track.getBoundingClientRect();
+ const target=clamp(-r.top/(r.height-stage.clientHeight))*N;
+ smooth=smooth===null||calm?target:smooth+(target-smooth)*.12;
+ const i=Math.min(N-1,Math.floor(smooth)),t=smooth-i;
+ const inside=r.top<innerHeight*.5&&r.bottom>innerHeight;
+
+ cards.forEach((c,k)=>{
+  const o=k===i?clamp(t/.12+(i===0?.8:0))*clamp((1-t)/.1):0;
+  c.style.opacity=o;c.style.visibility=o>0?"visible":"hidden";
+  if(o>0)c.style.transform=`translate(-50%,-50%) scale(${calm?1:scaleAt(t)})`;
+ });
+
+ /* النص يتبدل بعد ظهور البطاقة الجديدة بقليل */
+ const n=inside&&smooth<N-.05?clamp(Math.floor(smooth-.1),0,N-1):-1;
+ if(n!==shown){
+  infos.forEach((el,k)=>{el.classList.toggle("on",k===n);el.inert=k!==n});
+  if(n>=0){$("count").textContent=String(n+1).padStart(2,"0")+" / "+String(N).padStart(2,"0");glow.style.setProperty("--g",glows[n%3])}
+  $("count").style.opacity=n<0?0:1;
+  shown=n;
+ }
+ if(r.bottom>0&&r.top<innerHeight)draw(time,clamp(1-Math.min(t,1-t)/.18));
+
+ const g=gallery.getBoundingClientRect();
+ const p=clamp(-g.top/(g.height-innerHeight));
+ const extra=Math.max(0,row.scrollWidth-document.documentElement.clientWidth);
+ row.style.transform=`translateX(${p*extra}px)`;
+ requestAnimationFrame(frame);
+}
+addEventListener("resize",resize);
+resize();requestAnimationFrame(frame);
+</script>
+<div class="foot" id="contact"><b>معهد بناء المستقبل للتألق (FBIB Institute)</b><br>
+<a href="tel:+213781950262" dir="ltr">+213 781 95 02 62</a><a href="https://wa.me/213540602310" dir="ltr">+213 540 60 23 10</a><a href="mailto:future.building.institute.10@gmail.com">future.building.institute.10@gmail.com</a><br>
+<a href="https://www.facebook.com/FBIB.dz">Facebook</a><a href="https://www.instagram.com/futurebuildinginstitute">Instagram</a><br>© 2026 جميع الحقوق محفوظة</div><div id="portal"><div><a href="register.html">استمارة التسجيل</a></div></div><div class="fab"><a class="wa" href="https://wa.me/213540602310" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6zM9 8c-1 3 4 8 7 7l.5-1.500-2.300-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2z"/></svg></a><a class="rg" href="register.html" aria-label="استمارة التسجيل"><svg viewBox="0 0 24 24"><path d="M12 5H5v14h14v-7M9 15l1-4 8-8 3 3-8 8z"/></svg></a></div><script>
+const bars=[...document.querySelectorAll('#wipe i')],wipe=document.getElementById('wipe'),portal=document.getElementById('portal'),links=[...document.querySelectorAll('.top nav a')];let armed=false;
+function scrolling(){const h=innerHeight,c=v=>Math.min(1,Math.max(0,v));
+ const w=wipe.getBoundingClientRect(),p=c((h-w.top)/(w.height+h*.2));
+ bars.forEach((b,i)=>{const q=p<.5?c(p*2.8-i*.1):c((1-p)*2.8-i*.1);b.style.transformOrigin=p<.5?'bottom':'top';b.style.transform=`scaleY(${q})`});
+ const r=portal.getBoundingClientRect(),k=c(-r.top/(r.height-h));
+ portal.firstElementChild.style.clipPath=`circle(${k*150}% at 50% 100%)`;
+ if(k<.5)armed=true;if(armed&&k>.97){armed=false;location.href='register.html'}
+ let on=0;['home','about','track','contact'].forEach((id,i)=>{const t=document.getElementById(id).getBoundingClientRect().top;if(t<h*(id=='contact'?.8:.4))on=i});
+ links.forEach((a,i)=>a.classList.toggle('on',i==on))}
+addEventListener('scroll',scrolling,{passive:true});scrolling();
+</script></body>
+</html>

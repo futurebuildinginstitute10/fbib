@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التسجيل | FBIB – Future Building Institute</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#17243b;--blue:#1769d2;--blue-dark:#1054b2;--pale:#eaf3ff;--ink:#24334b;--muted:#718096;--line:#dce4ee;--white:#fff;--green:#16845d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo",Tahoma,sans-serif;color:var(--ink);background:#f5f7fb;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.topbar{min-height:86px;margin:0 auto;padding:12px max(24px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border-bottom:1px solid #e8edf4}
+.brand{display:flex;align-items:center;gap:12px;color:var(--navy);direction:ltr}
+.cap{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:#eaf3ff;color:var(--blue);font-size:0}
+.cap:before{content:"";width:25px;height:25px;background:currentColor;clip-path:polygon(50% 0,100% 25%,50% 50%,0 25%);position:absolute}
+.cap:after{content:"";width:18px;height:12px;border:2px solid currentColor;border-top:0;border-radius:0 0 8px 8px;transform:translateY(7px)}
+.brand strong{font:900 29px/1 Arial,sans-serif;letter-spacing:-.8px}
+.brand small{display:block;font:700 11px Arial,sans-serif;margin-top:5px;color:#718096}
+.nav{display:flex;align-items:center;gap:30px;font-weight:700;font-size:14px;color:#536178}
+.nav a{padding:10px 0;position:relative}
+.nav a.active{color:var(--blue)}
+.nav a.active:after{content:"";height:3px;border-radius:5px;background:var(--blue);position:absolute;bottom:0;right:0;left:0}
+.register-pill{background:var(--blue);color:#fff;padding:11px 20px;border-radius:9px;font-weight:800;font-size:13px;box-shadow:0 5px 13px #1769d226}
+.wrap{max-width:1080px;margin:34px auto 64px;padding:0 22px}
+.intro{text-align:right;margin:0 auto 22px}
+.eyebrow{display:inline-block;color:var(--blue);font-size:12px;font-weight:800;background:#eaf3ff;border:1px solid #d5e6ff;padding:5px 13px;border-radius:30px}
+.intro h1{font-size:clamp(25px,3vw,34px);margin:8px 0 2px;font-weight:900;color:var(--navy)}
+.intro p{margin:0;color:var(--muted);font-size:14px}
+.layout{display:block}
+.form-card{width:100%;margin:0 auto;background:#fff;border:1px solid #e3e9f1;border-radius:18px;padding:30px 32px;box-shadow:0 8px 28px rgba(27,51,84,.06)}
+.form-head{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #edf1f6;text-align:right}
+.form-icon{display:none}
+.form-head h2{font-size:24px;margin:0;color:var(--navy);font-weight:900}
+.form-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 26px;direction:rtl}
+.step{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e4eaf2;border-radius:10px;background:#fafbfd;min-width:0}
+.step-num{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#edf2f8;color:#52627a;font-size:13px;font-weight:800}
+.step strong{display:block;font-size:12px;color:#33435b;white-space:nowrap}
+.step small{display:block;color:#8a96a8;font-size:10px;white-space:nowrap}
+.step.active{background:#eef5ff;border-color:#a9cbfb}
+.step.active .step-num{background:var(--blue);color:#fff}
+.step.active strong{color:var(--blue-dark)}
+.section-title{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:900;font-size:16px;margin:25px 0 15px}
+.section-title:before{content:"";width:4px;height:21px;border-radius:5px;background:var(--blue)}
+.section-title:after{content:"";height:1px;background:#e8edf4;flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px}
+.field label{display:block;font-size:13px;font-weight:800;margin:0 0 6px;color:#35445b}
+.req{color:#e34b54;font-style:normal}
+input,select,textarea{width:100%;font:600 14px "Cairo",sans-serif;color:#253750;background:#fff;border:1px solid #d9e1eb;border-radius:9px;padding:11px 13px;outline:none;transition:border-color .2s,box-shadow .2s}
+input,select{min-height:44px}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769d21a}
+input::placeholder,textarea::placeholder{color:#a1acbb}
+.inline{display:flex;gap:10px;align-items:stretch;min-height:44px}
+.choice{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 13px;border:1px solid #d9e1eb;background:#fff;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
+.choice:has(input:checked){background:#eaf3ff;border-color:#80b4f4;color:#145bb8}
+.choice input{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--blue)}
+.full{grid-column:1/-1}
+.hint{font-size:12px;color:#7e8ba0;margin:0 0 12px}
+.domain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.domain{position:relative;display:flex;align-items:center;gap:12px;text-align:right;border:1px solid #e0e7f0;border-radius:12px;padding:14px 14px;background:#fff;cursor:pointer;transition:.18s;min-height:82px;color:#263750;font:800 13px/1.6 "Cairo",sans-serif}
+.domain:hover{border-color:#9fc4f7;background:#f8fbff;transform:translateY(-1px)}
+.domain .tech-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:#f0f5fc;color:#3269aa}
+.domain .tech-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.domain .domain-name{flex:1}
+.domain .check{display:none;position:absolute;left:10px;top:10px;width:21px;height:21px;border-radius:50%;background:var(--blue);color:white;place-items:center;font:700 13px Arial}
+.domain.selected{background:#eaf3ff;border:1.5px solid #6da8ef;box-shadow:0 4px 14px #1769d215;color:#124f9f}
+.domain.selected .tech-icon{background:#d7e9ff;color:#145db8}
+.domain.selected .check{display:grid}
+.subpanel{margin-top:16px;background:#f8faff;border:1px solid #e0e9f6;border-radius:12px;padding:17px}
+.subpanel h4{margin:0 0 12px;font-size:14px;color:var(--blue-dark);font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #d8e2ef;background:white;border-radius:8px;padding:8px 12px;font:700 12px "Cairo",sans-serif;color:#485a73;cursor:pointer;transition:.15s}
+.chip:after{content:"";display:inline-block;width:0;height:0}
+.chip.selected{background:#e7f1ff;color:#145bb8;border-color:#80b4f4}
+.chip.selected:before{content:"✓";display:inline-grid;place-items:center;margin-left:7px;width:17px;height:17px;border-radius:50%;background:var(--blue);color:#fff;font:700 11px Arial}
+.language-gate{border-color:#b9d4f5;background:#f6faff}.language-locked{margin-top:12px;padding:11px 13px;border:1px dashed #d4a84e;background:#fffaf0;border-radius:8px;color:#94620c;font-size:12px;font-weight:700}.language-unlocked{margin-top:12px;padding:10px 12px;border:1px solid #c8eadb;background:#effaf4;border-radius:8px;font-size:12px}.step-pane{display:none;animation:stepIn .22s ease}
+.step-pane.active{display:block}
+@keyframes stepIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.step-actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid #edf1f6}
+.step-actions button{min-width:135px;border:1px solid #d5e0ee;border-radius:9px;padding:10px 18px;font:800 13px "Cairo",sans-serif;cursor:pointer;background:#fff;color:#40536e}
+.step-actions .next-step{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 5px 13px #1769d226}
+.step-actions button:disabled{opacity:.45;cursor:not-allowed}
+.step.done{background:#effaf4;border-color:#bfe6d1}
+.step.done .step-num{background:#16845d;color:#fff}
+.step.locked{opacity:.55;background:#f7f8fa}
+.step.current{background:#eef5ff;border-color:#a9cbfb}
+.step.current .step-num{background:var(--blue);color:#fff}
+.selected-box{margin-top:14px;padding:12px 15px;border:1px solid #cfe0f6;background:#f1f7ff;border-radius:9px;color:#28588f;font-size:13px;font-weight:700;min-height:44px}
+.submit{width:100%;border:0;border-radius:10px;background:linear-gradient(100deg,#1769d2,#104fae);color:white;font:900 16px "Cairo",sans-serif;padding:14px;cursor:pointer;margin-top:22px;box-shadow:0 7px 16px #1769d22b;transition:.2s}
+.submit:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.note{text-align:center;color:#8a96a8;font-size:11px;margin:10px 0 0}
+.footer{background:#17243b;color:#dce7f7;padding:24px 5%;text-align:center;font-size:12px}
+.footer strong{color:white;font-size:16px}
+.toast{display:none;margin-top:12px;padding:12px;border-radius:9px;background:#e9f8f1;color:#126b4c;font-weight:800;text-align:center}
+@media(max-width:800px){.nav{gap:15px}.steps{grid-template-columns:repeat(2,1fr)}.domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.topbar{padding:12px 15px;flex-wrap:wrap;gap:10px}.brand strong{font-size:24px}.nav{order:3;width:100%;justify-content:space-between;gap:7px;font-size:11px}.register-pill{padding:9px 12px;font-size:11px}.wrap{margin:24px auto 40px;padding:0 12px}.form-card{padding:20px 14px}.grid{grid-template-columns:1fr}.steps{gap:7px}.step{padding:8px}.step strong{font-size:11px}.step small{font-size:9px}.domain-grid{grid-template-columns:1fr}.domain{min-height:70px}.intro h1{font-size:25px}}
+.share{justify-content:center;margin-top:8px}.submit:disabled{opacity:.6;cursor:wait}.toast.error{background:#fdecec;color:#a12d35}
+input,select,textarea{min-width:0}
+@media(max-width:700px){input,select,textarea{font-size:16px}.nav a{white-space:nowrap}.step strong,.step small{white-space:normal}.step>span:last-child{min-width:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="FBIB"><span class="cap">🎓</span><span><strong>FBIB</strong><small>Future Building Institute</small></span></a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="index.html#about">عن المعهد</a><a href="index.html#track">التخصصات</a><a class="active" href="#registration">التسجيل الآن</a></nav>
+  <a class="register-pill" href="#registration">🎓 تسجيل الآن</a>
+</header>
+<main class="wrap">
+  <div class="intro"><span class="eyebrow">انضم إلينا الآن</span><h1>استمارة التسجيل الأولي التفاعلية</h1><p>اختر تخصصك ونظّم طلبك؛ ثم حدّد المجال والفرع والقسم المناسب لك.</p></div>
+  <div class="layout">
+    <section class="form-card" id="registration">
+      <div class="form-head"><h2>استمارة التسجيل</h2><p>أدخل معلوماتك الشخصية، ثم اختر التخصص والمستوى المناسب.</p></div>
+      <div class="steps" aria-label="مراحل التسجيل">
+        <div class="step active"><span class="step-num">1</span><span><strong>المعلومات الشخصية</strong><small>بيانات المتقدم</small></span></div>
+        <div class="step"><span class="step-num">2</span><span><strong>الاتصال والعنوان</strong><small>وسائل التواصل</small></span></div>
+        <div class="step"><span class="step-num">3</span><span><strong>اختيار التخصص</strong><small>المجال والمسار</small></span></div>
+        <div class="step"><span class="step-num">4</span><span><strong>المستوى والإرسال</strong><small>مراجعة الطلب</small></span></div>
+      </div>
+      <form id="fbibForm">
+        <div class="step-pane active" data-step="1">
+<div class="section-title">▣ 1. المعلومات الشخصية</div>
+        <div class="grid">
+          <div class="field"><label>اللقب <i class="req">*</i></label><input name="lastName" autocomplete="family-name" required placeholder="أدخل اللقب"></div>
+          <div class="field"><label>الاسم <i class="req">*</i></label><input name="firstName" autocomplete="given-name" required placeholder="أدخل الاسم"></div>
+          <div class="field"><label>الجنس <i class="req">*</i></label><div class="inline"><label class="choice"><input type="radio" name="gender" required value="ذكر"> ذكر</label><label class="choice"><input type="radio" name="gender" value="أنثى"> أنثى</label></div></div>
+          <div class="field"><label>تاريخ الميلاد</label><input type="date" id="birth" name="birthDate"></div>
+          <div class="field"><label>العمر (محسوب آلياً)</label><input id="age" placeholder="يُحسب تلقائياً" readonly></div>
+        </div>
+        
+  <div class="step-actions"><span></span><button type="button" class="next-step" data-next="2">التالي: الاتصال والعنوان ←</button></div>
+</div>
+<div class="step-pane" data-step="2">
+<div class="section-title">▣ 2. معلومات الاتصال والموقع</div>
+        <div class="grid">
+          <div class="field"><label>رقم الهاتف الرئيسي <i class="req">*</i></label><input name="phone" autocomplete="tel" inputmode="tel" required type="tel" placeholder="06XXXXXXXX"></div>
+          <div class="field"><label>رقم الواتساب (WhatsApp)</label><input name="whatsapp" type="tel" inputmode="tel" placeholder="رقم الواتساب إن كان مختلفاً"></div>
+          <div class="field"><label>البريد الإلكتروني <i class="req">*</i></label><input name="email" autocomplete="email" type="email" required placeholder="example@domain.com"></div>
+          <div class="field"><label>الولاية <i class="req">*</i></label><input name="wilaya" required autocomplete="address-level1" placeholder="مثال: تيزي وزو"></div>
+          <div class="field"><label>البلدية <i class="req">*</i></label><input name="commune" required autocomplete="address-level2" placeholder="أدخل البلدية"></div>
+          <div class="field full"><label>العنوان بالتفصيل</label><textarea name="address" autocomplete="street-address" placeholder="الحي، الشارع، رقم المنزل..."></textarea></div>
+        </div>
+        
+  <div class="step-actions"><button type="button" class="prev-step" data-prev="1">→ السابق</button><button type="button" class="next-step" data-next="3">التالي: اختيار التخصص ←</button></div>
+</div>
+<div class="step-pane" data-step="3">
+<div class="section-title">♣ 3. اختيار المجال والتخصص المتدرج</div>
+        <p class="hint">الخطوة 1: يمكنك اختيار مجال واحد أو عدة مجالات، ثم تحديد التخصصات المناسبة داخل كل مجال.</p>
+        <div class="domain-grid" id="domains">
+          <button type="button" class="domain" data-domain="languages"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span class="domain-name">قسم اللغات الأجنبية والامتحانات الدولية</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="domain" data-domain="programming"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></span><span class="domain-name">البرمجة والإعلام الآلي</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="domain" data-domain="btp"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></span><span class="domain-name">الهندسة والبناء BTP</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="domain" data-domain="mechanical"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z"/></svg></span><span class="domain-name">الهندسة الميكانيكية</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="domain" data-domain="electrical"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg></span><span class="domain-name">الهندسة الكهربائية والآليات</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="domain" data-domain="medical"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></span><span class="domain-name">المجال الطبي والشبه الطبي</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="domain" data-domain="support"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/></svg></span><span class="domain-name">دروس الدعم</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="domain" data-domain="ai"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M8 14c2.5 2 5.5 2 8 0M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span><span class="domain-name">الذكاء الاصطناعي والتسويق</span><span class="check" aria-hidden="true">✓</span></button>
+          <button type="button" class="domain" data-domain="travel"><span class="tech-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><span class="domain-name">إجراءات التأشيرة والهجرة</span><span class="check" aria-hidden="true">✓</span></button>
+        </div>
+        <div id="subarea"></div>
+        <div class="selected-box" id="selected">الاختيارات المحددة: لم يتم تحديد أي دورة بعد.</div>
+        
+  <div class="step-actions"><button type="button" class="prev-step" data-prev="2">→ السابق</button><button type="button" class="next-step" data-next="4">التالي: المستوى والإرسال ←</button></div>
+</div>
+<div class="step-pane" data-step="4">
+<div class="section-title">▣ 4. المستوى الحالي</div>
+        <div class="field"><label>حدد مستواك الحالي (Niveau actuel)</label><select name="currentLevel"><option value="">اختر مستواك الحالي...</option><option>الابتدائي</option><option>المتوسط</option><option>الثانوي</option><option>الجامعي</option><option>موظف</option><option>غير ذلك</option></select></div>
+        
+  <div class="step-actions"><button type="button" class="prev-step" data-prev="3">→ السابق</button></div>
+<button class="submit" type="submit">إرسال استمارة التسجيل ✈</button>
+        <p class="note">أو أرسل نفس البيانات عبر:</p>
+        <div class="chips share" id="share"><button type="button" class="chip" data-s="WhatsApp">WhatsApp</button><button type="button" class="chip" data-s="Messenger">Messenger</button><button type="button" class="chip" data-s="Telegram">Telegram</button><button type="button" class="chip" data-s="Instagram">Instagram</button></div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="footer"><strong>FBIB – Future Building Institute</strong><br>معهد بناء المستقبل للتألق</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const catalogs={
+languages:{title:"حدد اللغة المطلوبة",groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["IELTS (International English Language Testing System)","TOEFL (Test of English as a Foreign Language)","TOEIC (Test of English for International Communication)","Cambridge English (FCE, CAE, CPE)"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ (A1-A2)","مستوى متوسط (B1-B2)","مستوى متقدم (C1-C2)","General English Intensive"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم الإنجليزية للابتدائي والمتوسط (BEM)","دروس دعم الإنجليزية للثانوي والبكالوريا (BAC)","دعم التعبير والتنظيم الأكاديمي للجامعيين"]]]},
+programming:{title:"البرمجة والإعلام الآلي",groups:[["المسارات المتاحة",["أساسيات الإعلام الآلي","تطوير الويب","البرمجة","قواعد البيانات","الشبكات"]]]},
+btp:{title:"الهندسة والبناء BTP",groups:[["المسارات المتاحة",["الرسم المعماري","الهندسة المدنية","متابعة الورشات","دراسة المشاريع"]]]},
+mechanical:{title:"الهندسة الميكانيكية",groups:[["المسارات المتاحة",["الميكانيك العامة","التصميم الميكانيكي","الصيانة الصناعية"]]]},
+electrical:{title:"الهندسة الكهربائية والآليات",groups:[["المسارات المتاحة",["الكهرباء الصناعية","الآليات والتحكم","الطاقة والأنظمة الكهربائية"]]]},
+medical:{title:"المجال الطبي والشبه الطبي",groups:[["المسارات المتاحة",["التكوينات الطبية","التكوينات شبه الطبية"]]]},
+support:{title:"دروس الدعم",groups:[["المستويات",["الابتدائي","المتوسط (BEM)","الثانوي والبكالوريا (BAC)","الجامعي"]]]},
+ai:{title:"الذكاء الاصطناعي والتسويق",groups:[["المسارات المتاحة",["أساسيات الذكاء الاصطناعي","أدوات الذكاء الاصطناعي","التسويق الرقمي","صناعة المحتوى"]]]},
+travel:{title:"إجراءات التأشيرة والهجرة",groups:[["المسارات المتاحة",["إجراءات التأشيرة","ملفات الهجرة","التحضير للملفات والإجراءات"]]]}
+};
+const activeDomains=new Set();
+const chosen=new Map();
+let selectedLanguage="";
+const languageOptions=["الإنجليزية","الفرنسية","الألمانية","الإسبانية","الإيطالية","التركية","الصينية","العربية","لغة أخرى"];
+
+/* لكل لغة نفس الأقسام الثلاثة، لكن محتوى كل قسم يتغير حسب اللغة المختارة. */
+const languageCatalogs={
+"الإنجليزية":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["IELTS","TOEFL iBT","TOEIC","Cambridge English (B2 First / C1 Advanced / C2 Proficiency)"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ (A1-A2)","مستوى متوسط (B1-B2)","مستوى متقدم (C1-C2)","المحادثة والتواصل باللغة الإنجليزية","الإنجليزية للأعمال"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم الإنجليزية للابتدائي والمتوسط (BEM)","دروس دعم الإنجليزية للثانوي والبكالوريا (BAC)","دروس دعم الإنجليزية للجامعة","الإنجليزية الأكاديمية والكتابة"]]]},
+"الفرنسية":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["DELF (A1-B2)","DALF (C1-C2)","TCF","TEF"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ (A1-A2)","مستوى متوسط (B1-B2)","مستوى متقدم (C1-C2)","المحادثة والتواصل باللغة الفرنسية","الفرنسية المهنية"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم الفرنسية للابتدائي والمتوسط (BEM)","دروس دعم الفرنسية للثانوي والبكالوريا (BAC)","دروس دعم الفرنسية للجامعة","الفرنسية الأكاديمية والكتابة"]]]},
+"الألمانية":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["Goethe-Zertifikat","TestDaF","telc Deutsch","ÖSD"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ (A1-A2)","مستوى متوسط (B1-B2)","مستوى متقدم (C1-C2)","المحادثة والتواصل باللغة الألمانية","الألمانية المهنية"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم الألمانية للمبتدئين","دروس دعم الألمانية للمستويات المتوسطة","الألمانية الأكاديمية والجامعية","التحضير للدراسة باللغة الألمانية"]]]},
+"الإسبانية":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["DELE","SIELE"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ (A1-A2)","مستوى متوسط (B1-B2)","مستوى متقدم (C1-C2)","المحادثة والتواصل باللغة الإسبانية","الإسبانية المهنية"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم الإسبانية للمبتدئين","دروس دعم الإسبانية للمستويات المتوسطة","الإسبانية الأكاديمية والجامعية","التحضير للدراسة باللغة الإسبانية"]]]},
+"الإيطالية":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["CILS","CELI","PLIDA"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ (A1-A2)","مستوى متوسط (B1-B2)","مستوى متقدم (C1-C2)","المحادثة والتواصل باللغة الإيطالية","الإيطالية المهنية"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم الإيطالية للمبتدئين","دروس دعم الإيطالية للمستويات المتوسطة","الإيطالية الأكاديمية والجامعية","التحضير للدراسة باللغة الإيطالية"]]]},
+"التركية":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["اختبار TÖMER","اختبار الكفاءة في اللغة التركية (TYS)"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ (A1-A2)","مستوى متوسط (B1-B2)","مستوى متقدم (C1-C2)","المحادثة والتواصل باللغة التركية","التركية المهنية"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم التركية للمبتدئين","دروس دعم التركية للمستويات المتوسطة","التركية الأكاديمية والجامعية","التحضير للدراسة باللغة التركية"]]]},
+"الصينية":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["HSK – اختبار الكفاءة في اللغة الصينية","HSKK – اختبار الكفاءة في المحادثة الصينية","YCT – اختبار اللغة الصينية للشباب"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ","مستوى ابتدائي ومتوسط","مستوى متقدم","المحادثة والتواصل باللغة الصينية","الكتابة والقراءة باللغة الصينية"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم الصينية للمبتدئين","دروس دعم الصينية للمستويات المتوسطة","الصينية الأكاديمية والجامعية","التحضير للدراسة باللغة الصينية"]]]},
+"العربية":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["اختبار تحديد مستوى الكفاءة في اللغة العربية","اختبار الكفاءة في القراءة والكتابة","اختبار الكفاءة في المحادثة والاستماع"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ","مستوى متوسط","مستوى متقدم","المحادثة والتواصل باللغة العربية","العربية الفصحى"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم اللغة العربية للابتدائي والمتوسط","دروس دعم اللغة العربية للثانوي والبكالوريا","دروس دعم اللغة العربية للجامعة","التعبير والكتابة الأكاديمية"]]]},
+"لغة أخرى":{groups:[
+["قسم الاختبارات والشهادات الدولية الرسمية",["اختبار تحديد مستوى اللغة المختارة","التحضير لشهادة الكفاءة المناسبة للغة"]],
+["قسم برنامج المستويات العامة",["مستوى مبتدئ","مستوى متوسط","مستوى متقدم","المحادثة والتواصل","اللغة لأغراض مهنية"]],
+["قسم دروس الدعم المدرسي والجامعي",["دروس دعم للمبتدئين","دروس دعم للمستويات المتوسطة","دروس دعم للمستويات المتقدمة","الدعم الأكاديمي والجامعي"]]]}
+};
+const subarea=document.getElementById('subarea'),selected=document.getElementById('selected');
+function updateSelected(){
+ const summary=[];
+ activeDomains.forEach(key=>{
+   const title=catalogs[key].title;
+   const items=chosen.get(key)||new Set();
+   let detail=items.size?" : "+[...items].join("، "):"";
+   if(key==="languages" && selectedLanguage) detail=" — اللغة: "+selectedLanguage+detail;
+   summary.push(title+detail);
+ });
+ selected.textContent="الاختيارات المحددة: "+(summary.length?summary.join(" | "):"لم يتم تحديد أي مجال أو تخصص بعد.");
+}
+function renderSubareas(){
+ subarea.innerHTML=[...activeDomains].map(key=>{
+   const data=catalogs[key];
+   if(key==="languages"){
+     const languageData=selectedLanguage ? languageCatalogs[selectedLanguage] : null;
+     const languagePanel=`<div class="subpanel language-gate" data-panel="languages">
+       <h4>الخطوة 2: تحديد اللغة المطلوبة <span style="color:#dc4545">*</span></h4>
+       <p class="hint">يجب اختيار اللغة أولاً حتى تظهر أقسام التكوين والامتحانات الدولية.</p>
+       <div class="field">
+         <label for="languageSelect">اللغة المطلوبة <i class="req">*</i></label>
+         <select id="languageSelect" required>
+           <option value="">-- اختر اللغة أولاً --</option>
+           ${languageOptions.map(lang=>`<option value="${lang}" ${selectedLanguage===lang?'selected':''}>${lang}</option>`).join('')}
+         </select>
+       </div>
+       ${selectedLanguage ? `<div class="language-unlocked"><span style="color:#16845d;font-weight:800">✓ تم اختيار ${selectedLanguage}. ستظهر الآن أقسام هذه اللغة فقط.</span></div>` : `<div class="language-locked">🔒 الأقسام الأخرى مقفلة حتى تحديد اللغة.</div>`}
+       ${selectedLanguage && languageData ? languageData.groups.map(([g,items])=>`<div style="margin:15px 0"><h4>${g}</h4><div class="chips">${items.map(x=>`<button type="button" class="chip ${((chosen.get(key)||new Set()).has(x))?'selected':''}" data-domain="${key}" data-choice="${x.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${x}</button>`).join('')}</div></div>`).join('') : ''}
+     </div>`;
+     return languagePanel;
+   }
+   return `<div class="subpanel" data-panel="${key}"><h4>الخطوة 2: ${data.title}</h4>${data.groups.map(([g,items])=>`<div style="margin:12px 0"><h4>${g}</h4><div class="chips">${items.map(x=>`<button type="button" class="chip ${((chosen.get(key)||new Set()).has(x))?'selected':''}" data-domain="${key}" data-choice="${x.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${x}</button>`).join('')}</div></div>`).join('')}</div>`;
+ }).join('');
+ const languageSelect=document.getElementById('languageSelect');
+ if(languageSelect) languageSelect.addEventListener('change',()=>{
+   selectedLanguage=languageSelect.value;
+   if(chosen.has("languages")) chosen.get("languages").clear();
+   renderSubareas();
+   updateSelected();
+ });
+ subarea.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{
+   const key=chip.dataset.domain,choice=chip.dataset.choice;
+   if(!chosen.has(key))chosen.set(key,new Set());
+   const set=chosen.get(key);
+   if(set.has(choice)){set.delete(choice);chip.classList.remove('selected');}
+   else{set.add(choice);chip.classList.add('selected');}
+   updateSelected();
+ }));
+}
+document.querySelectorAll('.domain').forEach(btn=>btn.addEventListener('click',()=>{
+ const key=btn.dataset.domain;
+ if(activeDomains.has(key)){
+   activeDomains.delete(key);
+   chosen.delete(key);
+   if(key==="languages") selectedLanguage="";
+   btn.classList.remove('selected');
+ }else{
+   activeDomains.add(key);
+   chosen.set(key,new Set());
+   btn.classList.add('selected');
+ }
+ renderSubareas();
+ updateSelected();
+}));
+document.getElementById('birth').addEventListener('change',e=>{if(!e.target.value){document.getElementById('age').value='';return;}const b=new Date(e.target.value),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))age--;document.getElementById('age').value=age>=0?age:"";});
+const form=document.getElementById('fbibForm');
+let currentStep=1;
+function paintSteps(scroll=true){
+ document.querySelectorAll('.step-pane').forEach(p=>p.classList.toggle('active',Number(p.dataset.step)===currentStep));
+ document.querySelectorAll('.steps .step').forEach((el,i)=>{
+   const n=i+1;
+   el.classList.toggle('current',n===currentStep);
+   el.classList.toggle('done',n<currentStep);
+   el.classList.toggle('locked',n>currentStep);
+   const num=el.querySelector('.step-num');
+   if(num) num.textContent=n<currentStep?'✓':String(n);
+ });
+ if(scroll)window.scrollTo({top:document.getElementById('registration').getBoundingClientRect().top+window.scrollY-18,behavior:'smooth'});
+}
+function validateStep(n){
+ const pane=document.querySelector('.step-pane[data-step="'+n+'"]');
+ if(n===3){
+   if(!activeDomains.size){alert("يرجى اختيار مجال تكويني واحد على الأقل.");return false;}
+   if(activeDomains.has("languages")&&!selectedLanguage){alert("يرجى تحديد اللغة في قسم اللغات والامتحانات الدولية.");return false;}
+   let hasSpecialty=false;
+   activeDomains.forEach(key=>{if((chosen.get(key)||new Set()).size)hasSpecialty=true;});
+   if(!hasSpecialty){alert("يرجى اختيار تخصص واحد على الأقل من المجالات المحددة.");return false;}
+   return true;
+ }
+ const fields=[...pane.querySelectorAll('input,select,textarea')].filter(el=>el.required && !el.disabled);
+ for(const field of fields){
+   if(field.type!=='radio'&&field.tagName!=='SELECT')field.value=field.value.trim();
+   if(!field.checkValidity()){field.reportValidity();field.focus();return false;}
+ }
+ return true;
+}
+document.querySelectorAll('.next-step').forEach(btn=>btn.addEventListener('click',()=>{
+ const target=Number(btn.dataset.next);
+ if(target!==currentStep+1)return;
+ if(!validateStep(currentStep))return;
+ currentStep=target;paintSteps();
+}));
+document.querySelectorAll('.prev-step').forEach(btn=>btn.addEventListener('click',()=>{
+ const target=Number(btn.dataset.prev);
+ if(target===currentStep-1){currentStep=target;paintSteps();}
+}));
+const toast=document.getElementById('toast'),submitBtn=form.querySelector('.submit');
+function say(text,isError){toast.textContent=text;toast.classList.toggle('error',!!isError);toast.style.display='block';}
+
+let sb=null,services=[];
+if(window.supabase){
+ sb=window.supabase.createClient('https://bnysougifjidebecfcci.supabase.co','sb_publishable_yctetOqWhdhT3zIHX5JrFA_fiGr14eh');
+ sb.from('services').select('*').then(r=>{services=r.data||[];});
+}
+
+function validateAll(){
+ for(let n=1;n<=4;n++){
+   if(n!==currentStep){const back=currentStep;currentStep=n;paintSteps();if(validateStep(n)){currentStep=back;paintSteps();continue;}return false;}
+   if(!validateStep(n))return false;
+ }
+ return true;
+}
+function formData(){
+ const f=new FormData(form),v=k=>(f.get(k)||'').trim();
+ const domains=[...activeDomains].map(k=>{
+   const lang=k==='languages'&&selectedLanguage?' ('+selectedLanguage+')':'';
+   const items=[...(chosen.get(k)||[])];
+   return catalogs[k].title+lang+(items.length?': '+items.join('، '):'');
+ }).join(' | ');
+ /* نفس ترتيب الأعمدة المستعمل في النسخة السابقة: first_name = اللقب */
+ const row={first_name:v('lastName'),last_name:v('firstName'),gender:v('gender'),birth_date:v('birthDate')||null,phone:v('phone'),whatsapp:v('whatsapp')||v('phone'),email:v('email')||null,state:v('wilaya'),city:v('commune'),level:v('currentLevel'),status:'جديد'};
+ return{row,address:v('address'),domains};
+}
+function summaryText(d){
+ const r=d.row;
+ return['طلب تسجيل FBIB','اللقب: '+r.first_name,'الاسم: '+r.last_name,'الجنس: '+r.gender,'تاريخ الميلاد: '+(r.birth_date||'-'),'الهاتف: '+r.phone,'واتساب: '+r.whatsapp,'البريد: '+(r.email||'-'),'الولاية: '+r.state,'البلدية: '+r.city,'العنوان: '+(d.address||'-'),'المستوى: '+(r.level||'-'),'الاختيارات: '+d.domains].join('\n');
+}
+function resetAll(){
+ form.reset();activeDomains.clear();chosen.clear();selectedLanguage='';
+ document.querySelectorAll('.domain').forEach(b=>b.classList.remove('selected'));
+ renderSubareas();updateSelected();currentStep=1;paintSteps();
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(currentStep!==4){const next=document.querySelector('.step-pane.active .next-step');if(next)next.click();return;}
+ if(!validateAll())return;
+ if(!sb){say('تعذر الاتصال بالخادم. أعد تحميل الصفحة أو أرسل بياناتك عبر واتساب.',true);return;}
+ submitBtn.disabled=true;say('جارٍ إرسال التسجيل...');
+ try{
+   const d=formData();
+   const names=[...chosen.values()].flatMap(set=>[...set]);
+   const ids=services.filter(x=>names.includes(x.name)).map(x=>x.id);
+   const rows=(ids.length?ids:[null]).map(id=>({...d.row,service_id:id}));
+   const details='الاختيارات: '+d.domains+(d.address?'\nالعنوان: '+d.address:'');
+   let res=await sb.from('orders').insert(rows.map(r=>({...r,details})));
+   /* إذا لم يُنشأ عمود details بعد، تُحفظ البيانات الأساسية */
+   if(res.error&&/details/.test(res.error.message))res=await sb.from('orders').insert(rows);
+   if(res.error)throw res.error;
+   resetAll();say('تم استلام وتسجيل استمارتك بنجاح ✅');
+ }catch(err){console.error(err);say('تعذر إرسال الاستمارة. تحقق من الاتصال وحاول مجدداً.',true);}
+ submitBtn.disabled=false;
+});
+document.getElementById('share').addEventListener('click',e=>{
+ const s=e.target.dataset.s;if(!s||!validateAll())return;
+ const msg=summaryText(formData()),q=encodeURIComponent(msg);
+ if(s==='WhatsApp')return void window.open('https://wa.me/213781950262?text='+q);
+ if(s==='Telegram')return void window.open('https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+q);
+ if(navigator.clipboard)navigator.clipboard.writeText(msg).then(()=>say('تم نسخ البيانات، ألصقها في المحادثة.'),()=>say('تعذر النسخ التلقائي.',true));
+ else say('تعذر النسخ التلقائي.',true);
+ window.open(s==='Messenger'?'https://m.me/FBIB.dz':'https://ig.me/m/futurebuildinginstitute');
+});
+paintSteps(false);
+</script>
+</body>
+</html>
